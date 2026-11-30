@@ -46,6 +46,29 @@ components:
         version:
           type: string
       type: object
+    AgentSnapshot:
+      properties:
+        backend:
+          type: string
+        custom_labels:
+          additionalProperties:
+            type: string
+          type: object
+        id:
+          description: >-
+            AgentID is the id of the agent that got the workflow assigned. It is
+            not stored with
+
+            the snapshot but taken from the workflow, so agents with the same
+            metadata share one.
+          type: integer
+        name:
+          type: string
+        org_id:
+          type: integer
+        platform:
+          type: string
+      type: object
     CancelInfo:
       properties:
         canceled_by_step:
@@ -3931,6 +3954,50 @@ paths:
       summary: >-
         Get metadata for a pipeline or a specific workflow, including previous
         pipeline info
+      tags:
+        - Pipelines
+  /repos/{repo_id}/pipelines/{pipeline_number}/workflows/{workflow_id}/agent:
+    get:
+      description: >-
+        Returns the snapshot of the agent taken when it got the workflow
+        assigned, so it is also available after the agent got deleted.
+
+        It holds no secrets, so every logged in user who can see the pipeline
+        may read it.
+      parameters:
+        - description: Insert your personal access token
+          in: header
+          name: Authorization
+          required: true
+          schema:
+            default: Bearer <personal access token>
+            type: string
+        - description: the repository id
+          in: path
+          name: repo_id
+          required: true
+          schema:
+            type: integer
+        - description: the number of the pipeline
+          in: path
+          name: pipeline_number
+          required: true
+          schema:
+            type: integer
+        - description: the workflow id
+          in: path
+          name: workflow_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentSnapshot'
+          description: OK
+      summary: Get the agent a workflow got assigned to
       tags:
         - Pipelines
   /repos/{repo_id}/pull_requests:
