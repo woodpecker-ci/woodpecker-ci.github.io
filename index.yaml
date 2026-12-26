@@ -3,6 +3,41 @@ entries:
   woodpecker:
   - apiVersion: v2
     appVersion: 3.21.0
+    created: "2026-12-26T02:48:41.318215984Z"
+    dependencies:
+    - condition: server.enabled
+      name: server
+      repository: ""
+      version: 4.0.0
+    - condition: agent.enabled
+      name: agent
+      repository: ""
+      version: 4.0.0
+    description: A Helm chart for Woodpecker CI
+    digest: 1fca8dbae7b91d829cc12b49c911cee2b6f088d6be538762f6e21c7ddfaacbf9
+    home: https://woodpecker-ci.org/
+    icon: https://avatars.githubusercontent.com/u/84780935?s=200&v=4
+    keywords:
+    - continuous-delivery
+    - continuous-deployment
+    - continuous-integration
+    - docker
+    - go
+    - kubernetes
+    maintainers:
+    - email: owner@woodpecker-ci.org
+      name: Woodpecker Maintainers
+      url: https://github.com/woodpecker-ci
+    name: woodpecker
+    sources:
+    - https://github.com/woodpecker-ci/helm.git
+    - https://github.com/woodpecker-ci/woodpecker.git
+    type: application
+    urls:
+    - https://github.com/woodpecker-ci/woodpecker-ci.github.io/releases/download/helm-woodpecker-4.0.0/woodpecker-4.0.0.tgz
+    version: 4.0.0
+  - apiVersion: v2
+    appVersion: 3.21.0
     created: "2026-11-26T11:44:53.833309985Z"
     dependencies:
     - condition: server.enabled
@@ -2101,4 +2136,4 @@ entries:
     urls:
     - https://github.com/woodpecker-ci/woodpecker-ci.github.io/releases/download/helm-woodpecker-0.1.5/woodpecker-0.1.5.tgz
     version: 0.1.5
-generated: "2026-11-26T11:44:53.833463097Z"
+generated: "2026-12-26T02:48:41.318478601Z"
